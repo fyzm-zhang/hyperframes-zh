@@ -67,6 +67,7 @@ node bin/hf-zh.mjs apply --target /path/to/hyperframes/dist/studio
 
 ---
 
-## 📄 开源协议
+## 📄 开源协议与说明
 
-本项目基于 **Apache-2.0** 协议开源，与上游 [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) 保持一致。本项目为社区第三方汉化包，不分发 HyperFrames 官方源码或商业服务。
+- **关于官方桌面端（`HyperFrames.app`）**：官方 macOS 桌面端启用了 Apple 公证签名与 `ElectronAsarIntegrity`（`app.asar` 完整性防篡改校验）。为保障安全与官方签名完整性，本汉化包**不修改桌面端 `.app` 安装包**，推荐使用本地 `hyperframes preview`（方式一）或浏览器油猴脚本（方式二）获得完整的简体中文可视化 Studio 体验。
+- 本项目基于 **Apache-2.0** 协议开源，与上游 [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) 保持一致。本项目为社区第三方汉化包，不分发 HyperFrames 官方源码或商业服务。

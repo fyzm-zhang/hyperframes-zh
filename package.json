@@ -1,0 +1,28 @@
+{
+  "name": "hyperframes-zh-cn",
+  "version": "0.1.0",
+  "description": "HyperFrames Studio 简体中文汉化包（支持本地一键无损补丁与浏览器油猴脚本，内置中英实时切换）",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "hf-zh": "./bin/hf-zh.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "apply": "node scripts/build.mjs && node bin/hf-zh.mjs apply",
+    "restore": "node bin/hf-zh.mjs restore",
+    "status": "node bin/hf-zh.mjs status"
+  },
+  "keywords": [
+    "hyperframes",
+    "heygen",
+    "zh-cn",
+    "i18n",
+    "localization",
+    "chinese",
+    "video-editor"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

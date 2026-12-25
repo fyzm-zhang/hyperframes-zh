@@ -14,6 +14,8 @@ const ROOT = path.resolve(__dirname, "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 const dictSrc = fs.readFileSync(path.join(ROOT, "src/dict.js"), "utf8")
   .replace(/export\s+const\s+/g, "const ");
+const catalogDictSrc = fs.readFileSync(path.join(ROOT, "src/catalog-dict.js"), "utf8")
+  .replace(/export\s+const\s+/g, "const ");
 const runtimeSrc = fs.readFileSync(path.join(ROOT, "src/runtime.js"), "utf8")
   .replace(/export\s+function\s+/g, "function ");
 
@@ -23,9 +25,13 @@ const bundleBody = `/* HyperFrames Studio 简体中文汉化包 v${pkg.version} 
 
 ${dictSrc}
 
+${catalogDictSrc}
+
+  const MERGED_DICT = Object.assign({}, CATALOG_DICT, EXACT_DICT);
+
 ${runtimeSrc}
 
-  initHyperFramesZhCN(EXACT_DICT, REGEX_RULES);
+  initHyperFramesZhCN(MERGED_DICT, REGEX_RULES);
 })();
 `;
 
@@ -65,9 +71,10 @@ fs.writeFileSync(
 );
 
 // 统计词条数
-const exactCount = (dictSrc.match(/^\s+"[^"]+":\s*"/gm) || []).length;
+const uiCount = (dictSrc.match(/^\s+"[^"]+":\s*"/gm) || []).length;
+const catalogCount = (catalogDictSrc.match(/^\s+"[^"]+":\s*"/gm) || []).length;
 const regexCount = (dictSrc.match(/^\s+\[\//gm) || []).length;
 console.log(`✓ 构建完成 v${pkg.version}`);
-console.log(`  - 精确词条：${exactCount} 条 | 动态正则：${regexCount} 条`);
+console.log(`  - 界面词条：${uiCount} 条 | 组件库词条：${catalogCount} 条 | 动态正则：${regexCount} 条`);
 console.log(`  - dist/hf-zh-cn.js (${(bundleBody.length / 1024).toFixed(1)} KB)`);
 console.log(`  - userscript/hyperframes-zh-cn.user.js`);

@@ -31,10 +31,12 @@ ${runtimeSrc}
 
 const userscriptHeader = `// ==UserScript==
 // @name         HyperFrames Studio 简体中文汉化包
-// @namespace    https://github.com/YOUR_USERNAME/YOUR_REPO
+// @namespace    https://github.com/fyzm-zhang/hyperframes-zh
+// @homepageURL  https://github.com/fyzm-zhang/hyperframes-zh
+// @supportURL   https://github.com/fyzm-zhang/hyperframes-zh/issues
 // @version      ${pkg.version}
 // @description  为 HyperFrames Studio（本地预览 localhost 与在线版）提供无侵入式简体中文界面汉化，支持右下角中英实时切换。
-// @author       Community
+// @author       fyzm-zhang
 // @license      Apache-2.0
 // @match        http://localhost:3000/*
 // @match        http://localhost:3001/*

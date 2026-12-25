@@ -4,7 +4,7 @@
 
 ## ✨ 核心特性
 
-- **650+ 专业剪辑词条 + 动态句式规则**：覆盖顶部栏、项目与素材面板、多轨时间轴、图层与排版检查器、GSAP 动效与关键帧、调色与 LUT、音频混音（EQ/压缩/降噪/响度）、导出与分享、AI 助手协作等全界面。
+- **840+ 专业剪辑词条 + 动态句式规则**：覆盖顶部栏、项目与素材面板、多轨时间轴、图层与排版检查器、GSAP 动效与关键帧、调色与 LUT、音频混音（EQ/压缩/降噪/响度）、导出与分享、AI 助手协作等全界面。
 - **跨版本免疫**：基于运行时 `MutationObserver` 注入，不修改官方压缩后的 JS bundle，HyperFrames 升级后只需重新执行 `apply` 即可继续生效。
 - **绝不污染视频画布**：自动跳过视频预览 `iframe`、代码编辑器（Monaco/CodeMirror）与用户输入区域，保证导出的视频画面与原版 100% 一致。
 - **中英实时无刷新切换**：页面右下角提供轻量化 `🌐 中文 / 🌐 EN` 按钮，随时一键切换并记住偏好。
@@ -19,6 +19,8 @@
 克隆仓库后运行：
 
 ```bash
+git clone https://github.com/fyzm-zhang/hyperframes-zh.git
+cd hyperframes-zh
 npm run apply
 ```
 
@@ -40,7 +42,7 @@ node bin/hf-zh.mjs apply --target /path/to/hyperframes/dist/studio
 ### 方式二：浏览器油猴脚本（零改动本地文件，同时支持在线版）
 
 1. 在 Chrome / Edge / Firefox 中安装 **Tampermonkey（篡改猴）** 或 **Violentmonkey（暴力猴）**。
-2. 安装本仓库中的 [`userscript/hyperframes-zh-cn.user.js`](./userscript/hyperframes-zh-cn.user.js)。
+2. 安装本仓库中的 [`userscript/hyperframes-zh-cn.user.js`](https://raw.githubusercontent.com/fyzm-zhang/hyperframes-zh/main/userscript/hyperframes-zh-cn.user.js)。
 3. 打开本地 `http://localhost:3002` 或在线版 `https://hyperframes.studio`，界面自动切换为简体中文。
 
 ---

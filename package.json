@@ -1,9 +1,17 @@
 {
-  "name": "hyperframes-zh-cn",
+  "name": "hyperframes-zh",
   "version": "0.1.0",
   "description": "HyperFrames Studio 简体中文汉化包（支持本地一键无损补丁与浏览器油猴脚本，内置中英实时切换）",
   "type": "module",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fyzm-zhang/hyperframes-zh.git"
+  },
+  "homepage": "https://github.com/fyzm-zhang/hyperframes-zh#readme",
+  "bugs": {
+    "url": "https://github.com/fyzm-zhang/hyperframes-zh/issues"
+  },
   "bin": {
     "hf-zh": "./bin/hf-zh.mjs"
   },

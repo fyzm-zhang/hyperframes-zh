@@ -794,6 +794,7 @@ const EXACT_DICT = {
   "Ask agent": "询问 AI 助手",
   "Describe a change to the agent": "向 AI 助手描述你想做的修改",
   "Copy prompt": "复制提示词",
+  "Copy to Agent": "复制给 AI 助手",
   "Copy prompt to AI agent": "复制提示词给 AI 助手",
   "Copy description for agent prompts": "复制描述用于 AI 提示词",
   "Generate a prompt to paste into your AI agent": "生成可粘贴到 AI 助手的提示词",
@@ -893,6 +894,7 @@ const EXACT_DICT = {
  */
 const REGEX_RULES = [
   [/^(\d+)\s+error\(s\),\s+(\d+)\s+warning\(s\)$/i, "$1 个错误，$2 个警告"],
+  [/^(\d+)\s+errors?,\s+(\d+)\s+warnings?$/i, "$1 个错误，$2 个警告"],
   [/^(\d+)\s+errors?$/i, "$1 个错误"],
   [/^(\d+)\s+warnings?$/i, "$1 个警告"],
   [/^(\d+)\s+issues?$/i, "$1 个问题"],

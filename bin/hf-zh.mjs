@@ -15,8 +15,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const BUNDLE_PATH = path.join(ROOT, "dist/hf-zh-cn.js");
-const INJECT_TAG = '    <script src="/hf-zh-cn.js"></script>';
-const INJECT_MARKER = "/hf-zh-cn.js";
+const INJECT_TAG = '    <script src="/assets/hf-zh-cn.js"></script>';
+const INJECT_MARKER = "/assets/hf-zh-cn.js";
 
 function printHelp() {
   console.log(`
@@ -94,15 +94,24 @@ function applyToDir(studioDir) {
   }
   const indexHtmlPath = path.join(studioDir, "index.html");
   const backupPath = path.join(studioDir, "index.html.hf-zh.bak");
-  const targetJsPath = path.join(studioDir, "hf-zh-cn.js");
+  const assetsDir = path.join(studioDir, "assets");
+  const targetJsPath = path.join(assetsDir, "hf-zh-cn.js");
+  const legacyJsPath = path.join(studioDir, "hf-zh-cn.js");
 
-  // 复制汉化脚本到 Studio 静态根目录
+  // 清理旧路径（如有）
+  if (fs.existsSync(legacyJsPath)) fs.unlinkSync(legacyJsPath);
+
+  // 复制汉化脚本到 Studio 的 assets/ 目录（确保静态资源路由可访问）
+  fs.mkdirSync(assetsDir, { recursive: true });
   fs.copyFileSync(BUNDLE_PATH, targetJsPath);
 
   let html = fs.readFileSync(indexHtmlPath, "utf8");
   if (!fs.existsSync(backupPath)) {
     fs.writeFileSync(backupPath, html, "utf8");
   }
+
+  // 替换旧版 /hf-zh-cn.js 引用
+  html = html.replace(/\s*<script src="\/hf-zh-cn\.js"><\/script>\s*/g, "\n");
 
   if (!html.includes(INJECT_MARKER)) {
     if (html.includes("</body>")) {
@@ -120,26 +129,26 @@ function applyToDir(studioDir) {
 function restoreDir(studioDir) {
   const indexHtmlPath = path.join(studioDir, "index.html");
   const backupPath = path.join(studioDir, "index.html.hf-zh.bak");
-  const targetJsPath = path.join(studioDir, "hf-zh-cn.js");
+  const targetJsPath = path.join(studioDir, "assets", "hf-zh-cn.js");
+  const legacyJsPath = path.join(studioDir, "hf-zh-cn.js");
 
   if (fs.existsSync(backupPath)) {
     fs.copyFileSync(backupPath, indexHtmlPath);
     fs.unlinkSync(backupPath);
   } else if (fs.existsSync(indexHtmlPath)) {
     const html = fs.readFileSync(indexHtmlPath, "utf8")
-      .replace(/\s*<script src="\/hf-zh-cn\.js"><\/script>\s*/g, "\n");
+      .replace(/\s*<script src="\/(?:assets\/)?hf-zh-cn\.js"><\/script>\s*/g, "\n");
     fs.writeFileSync(indexHtmlPath, html, "utf8");
   }
 
-  if (fs.existsSync(targetJsPath)) {
-    fs.unlinkSync(targetJsPath);
-  }
+  if (fs.existsSync(targetJsPath)) fs.unlinkSync(targetJsPath);
+  if (fs.existsSync(legacyJsPath)) fs.unlinkSync(legacyJsPath);
   console.log(`✓ 已还原英文原版：${studioDir}`);
 }
 
 function statusOfDir(studioDir) {
   const indexHtmlPath = path.join(studioDir, "index.html");
-  const targetJsPath = path.join(studioDir, "hf-zh-cn.js");
+  const targetJsPath = path.join(studioDir, "assets", "hf-zh-cn.js");
   const html = fs.readFileSync(indexHtmlPath, "utf8");
   const patched = html.includes(INJECT_MARKER) && fs.existsSync(targetJsPath);
   console.log(`- [${patched ? "已汉化" : "英文原版"}] ${studioDir}`);
